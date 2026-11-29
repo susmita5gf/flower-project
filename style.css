@@ -4,11 +4,16 @@
     box-sizing: border-box;
 }
 
+:root {
+    color-scheme: dark;
+}
+
 body {
-    background: #02030b;
-    color: white;
-    font-family: Arial, sans-serif;
+    width: 100%;
+    min-height: 100vh;
     overflow: hidden;
+    background: #02030a;
+    font-family: Georgia, "Times New Roman", serif;
 }
 
 .scene {
@@ -16,11 +21,15 @@ body {
     width: 100%;
     height: 100vh;
     min-height: 500px;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     background:
-        radial-gradient(ellipse at center, #10132c 0%, #050713 38%, #02030b 75%);
+        radial-gradient(ellipse at center,
+            #10172c 0%,
+            #070b18 38%,
+            #02030a 78%);
 }
 
 #flowerCanvas {
@@ -28,61 +37,137 @@ body {
     inset: 0;
     width: 100%;
     height: 100%;
+    display: block;
 }
 
-.heading {
-    position: absolute;
-    top: 35px;
+.intro {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
+    padding: 24px;
+    transition: opacity 2s ease;
+}
+
+.intro.hidden {
+    opacity: 0;
     pointer-events: none;
 }
 
 .eyebrow {
-    color: #55dfff;
+    color: #83dfff;
+    font-family: Arial, sans-serif;
     font-size: 10px;
-    letter-spacing: 5px;
-    margin-bottom: 12px;
+    letter-spacing: 6px;
+    margin-bottom: 22px;
+    opacity: 0.8;
 }
 
 h1 {
-    font-size: clamp(25px, 5vw, 42px);
-    font-weight: 300;
-    letter-spacing: 4px;
-    text-shadow: 0 0 20px #28cfff;
+    color: #f0f5ff;
+    font-size: clamp(38px, 7vw, 76px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 20px rgba(83, 185, 255, 0.3),
+        0 0 55px rgba(100, 80, 255, 0.2);
 }
 
 .subtitle {
-    color: #9299bd;
-    font-size: 12px;
-    margin-top: 10px;
-    letter-spacing: 1px;
+    color: #a4b5d3;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin-top: 18px;
+    opacity: 0.8;
 }
 
 #bloomButton {
-    position: absolute;
-    bottom: 35px;
-    padding: 12px 25px;
-    border: 1px solid #36cfff;
-    border-radius: 30px;
-    color: #a8edff;
-    background: #071326;
-    letter-spacing: 2px;
+    margin-top: 42px;
+    padding: 15px 34px;
+    border: 1px solid rgba(111, 207, 255, 0.6);
+    border-radius: 50px;
+    background: rgba(18, 38, 70, 0.45);
+    color: #e8f8ff;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
     cursor: pointer;
-    transition: 0.3s;
+    box-shadow:
+        0 0 20px rgba(40, 160, 255, 0.12),
+        inset 0 0 15px rgba(80, 170, 255, 0.08);
+    transition:
+        background 0.8s ease,
+        border-color 0.8s ease,
+        box-shadow 0.8s ease;
+}
+
+#bloomButton span {
+    color: #78dfff;
+    margin-left: 7px;
 }
 
 #bloomButton:hover {
-    background: #12304a;
-    box-shadow: 0 0 25px #16bfff;
-    transform: scale(1.06);
+    background: rgba(40, 100, 160, 0.35);
+    border-color: #9ceaff;
+    box-shadow:
+        0 0 28px rgba(40, 180, 255, 0.3),
+        inset 0 0 18px rgba(80, 170, 255, 0.12);
 }
 
-@media (max-height: 600px) {
-    .heading {
-        top: 12px;
+#bloomButton:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.hint {
+    color: #63738f;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 22px;
+}
+
+.signature {
+    position: absolute;
+    z-index: 2;
+    bottom: 25px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #657795;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    opacity: 0.55;
+    transition: opacity 2s ease;
+}
+
+.signature.hidden {
+    opacity: 0;
+}
+
+@media (max-width: 600px) {
+    .eyebrow {
+        letter-spacing: 4px;
+    }
+
+    .subtitle {
+        font-size: 11px;
     }
 
     #bloomButton {
-        bottom: 12px;
+        padding: 14px 27px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .intro,
+    .signature,
+    #bloomButton {
+        transition-duration: 0.01ms;
     }
 }
